@@ -18,11 +18,14 @@ subgraph bskylog
 (CloudFront)"]
   UserTable[("UserTable
 (DynamoDB)")]
+  CrawlerTable[("ClowlerTable
+(DynamoDB)")]
 end
 
 PublishBucket --> Distribution --> Internet
 Crawler --GET--> BskyAPI
 Crawler --"PUT(log)"--> PublishBucket
+Crawler --"GET/UPDATE"--> CrawlerTable
 ```
 
 ## Table: User
@@ -34,3 +37,13 @@ Crawler --"PUT(log)"--> PublishBucket
 |Did|S|Hash|
 |Handle|S| |
 |PW|S| |
+
+## Table: Crawler
+
+### Schema
+
+|AttrName|Type|Key|
+|--|--|--|
+|Did|S|Hash|
+|Latest|S| |
+|TS|S| |
