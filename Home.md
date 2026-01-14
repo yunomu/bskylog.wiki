@@ -41,6 +41,7 @@ Actor --"Invoke(handle)"--> Crawler
 |Did|S|Hash|
 |Handle|S| |
 |PW|S| |
+|TZ|N| |
 
 ## Table: Crawler
 
