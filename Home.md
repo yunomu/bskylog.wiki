@@ -43,6 +43,19 @@ Actor --"Invoke(handle)"--> Crawler
 |PW|S| |
 |TZ|N| |
 
+### Attributes
+
+* **Did**: did
+* **Handle**: handle
+* **PW**: password
+* **TZ**: Time zone (min)
+
+### Index: HandleIndex
+
+|AttrName|Key|
+|--|--|
+|Handle|Hash|
+
 ## Table: Crawler
 
 ### Schema
