@@ -26,6 +26,7 @@ PublishBucket --> Distribution --> Internet
 Crawler --GET--> BskyAPI
 Crawler --"PUT(log)"--> PublishBucket
 Crawler --"GET/UPDATE"--> CrawlerTable
+Crawler --"GET(did)"--> UserTable
 
 Actor((Actor))
 Actor --"Invoke(handle)"--> Crawler
