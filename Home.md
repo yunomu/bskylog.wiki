@@ -64,4 +64,4 @@ Actor --"Invoke(handle)"--> Crawler
 |--|--|--|
 |Did|S|Hash|
 |Latest|S| |
-|TS|S| |
+|TS|N| |
