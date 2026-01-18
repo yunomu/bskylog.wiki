@@ -10,6 +10,10 @@ subgraph bsky
 end
 
 subgraph bskylog
+  Event(("Event
+(Schedule)"))
+  Trigger["Trigger
+(Lambda)"]
   Crawler["Crawler
 (Lambda)"]
   PublishBucket[("PublishBucket
@@ -26,10 +30,10 @@ PublishBucket --> Distribution --> Internet
 Crawler --GET--> BskyAPI
 Crawler --"PUT(log)"--> PublishBucket
 Crawler --"GET/UPDATE"--> CrawlerTable
-Crawler --"GET(did)"--> UserTable
-
-Actor((Actor))
-Actor --"Invoke(handle)"--> Crawler
+Trigger --"LIST"--> UserTable
+Trigger --"INVOKE(handle,password,timezone)"--> Crawler
+Event --> Trigger
+Crawler --"INVALIDATE"--> Distribution
 ```
 
 ## Table: User
