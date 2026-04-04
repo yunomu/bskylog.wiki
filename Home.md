@@ -16,6 +16,8 @@ subgraph bskylog
 (Lambda)"]
   Crawler["Crawler
 (Lambda)"]
+  Index["Index
+(Lambda)"]
   PublishBucket[("PublishBucket
 (S3)")]
   Distribution["Distribution
@@ -24,6 +26,8 @@ subgraph bskylog
 (DynamoDB)")]
   CrawlerTable[("ClowlerTable
 (DynamoDB)")]
+  SearchIndex[("SearchIndex
+(SQLite/S3)")]
 end
 
 PublishBucket --> Distribution --> Internet
@@ -34,6 +38,8 @@ Trigger --"LIST"--> UserTable
 Trigger --"INVOKE(handle,password,timezone)"--> Crawler
 Event --> Trigger
 Crawler --"INVALIDATE"--> Distribution
+Crawler --"INVOKE(did,posts)"--> Index
+Index --"GET/PUT"--> SearchIndex
 ```
 
 ## Table: User
