@@ -18,6 +18,8 @@ subgraph bskylog
 (Lambda)"]
   Index["Index
 (Lambda)"]
+  Search["Search
+(Lambda)"]
   PublishBucket[("PublishBucket
 (S3)")]
   Distribution["Distribution
@@ -40,6 +42,8 @@ Event --> Trigger
 Crawler --"INVALIDATE"--> Distribution
 Crawler --"INVOKE(did,posts)"--> Index
 Index --"GET/PUT"--> SearchIndex
+SearchIndex --"GET"--> Search
+Search --> Distribution
 ```
 
 ## Table: User
