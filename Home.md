@@ -43,6 +43,7 @@ Crawler --"INVALIDATE"--> Distribution
 Crawler --"INVOKE(did,posts)"--> Index
 Index --"GET/PUT"--> SearchIndex
 SearchIndex --"GET"--> Search
+PublishBucket --"GET"--> Search
 Search --> Distribution
 ```
 
