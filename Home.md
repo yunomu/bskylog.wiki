@@ -19,7 +19,7 @@ subgraph bskylog
   Index["Index
 (Lambda)"]
   Search["Search
-(Lambda+APIGateway)"]
+(Lambda FunctionURL)"]
   PublishBucket[("PublishBucket
 (S3)")]
   Distribution["Distribution
