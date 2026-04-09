@@ -10,6 +10,8 @@ subgraph bsky
 end
 
 subgraph bskylog
+  Web["Web
+(HTML)"]
   Event(("Event
 (Schedule)"))
   Trigger["Trigger
@@ -32,6 +34,7 @@ subgraph bskylog
 (SQLite/S3)")]
 end
 
+Web --- Distribution
 PublishBucket --> Distribution --> Internet
 Crawler --GET--> BskyAPI
 Crawler --"PUT(log)"--> PublishBucket
