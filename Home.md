@@ -10,8 +10,6 @@ subgraph bsky
 end
 
 subgraph bskylog
-  Web["Web
-(HTML)"]
   Event(("Event
 (Schedule)"))
   Trigger["Trigger
@@ -20,8 +18,6 @@ subgraph bskylog
 (Lambda)"]
   Index["Index
 (Lambda)"]
-  Search["Search
-(Lambda FunctionURL)"]
   PublishBucket[("PublishBucket
 (S3)")]
   Distribution["Distribution
@@ -30,11 +26,15 @@ subgraph bskylog
 (DynamoDB)")]
   CrawlerTable[("ClowlerTable
 (DynamoDB)")]
+  Web["Web
+(HTML)"]
+  Search["Search
+(Lambda FunctionURL)"]
   SearchIndex[("SearchIndex
 (SQLite/S3)")]
 end
 
-Web --- Distribution
+Web --- PublishBucket
 PublishBucket --> Distribution --> Internet
 Crawler --GET--> BskyAPI
 Crawler --"PUT(log)"--> PublishBucket
