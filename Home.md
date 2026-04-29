@@ -32,6 +32,8 @@ subgraph bskylog
 (Lambda FunctionURL)"]
   SearchIndex[("SearchIndex
 (SQLite/S3)")]
+  CreateIndex["CreateIndex
+(Lambda)"]
 end
 
 Web --- PublishBucket
@@ -48,6 +50,8 @@ Index --"GET/PUT"--> SearchIndex
 SearchIndex --"GET"--> Search
 PublishBucket --"GET"--> Search
 Search --> Distribution
+CreateIndex --"GET"--> SearchIndex
+CreateIndex --"UPDATE(monthly index)"--> PublishBucket
 ```
 
 ## Table: User
